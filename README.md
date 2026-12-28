@@ -57,6 +57,12 @@ npm run dev
 
 L'API est accessible sur `http://localhost:3001`.
 
+Lancer les tests de l'API (Jest + Supertest) :
+
+\`\`\`bash
+npm test
+\`\`\`
+
 ### 3. Installer et configurer le frontend
 
 \`\`\`bash
@@ -82,7 +88,8 @@ Le site est accessible sur `http://localhost:5173`.
 
 - **Frontend** : React, React Router, Bootstrap, Sass
 - **Backend** : Node.js, Express, Sequelize
-- **Base de données** : MySQL / MariaDB
+- **Bases de données** : MySQL / MariaDB (données des artisans), MongoDB (historique des messages de contact)
+- **Tests** : Jest, Supertest
 - **Sécurité** : Helmet, CORS, rate limiting, validation des entrées
 - **Hébergement** : Vercel (frontend), Render (API), Clever Cloud (base de données)
 

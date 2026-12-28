@@ -5,13 +5,17 @@ import api from '../../api';
 
 function Home() {
   const [artisansDuMois, setArtisansDuMois] = useState([]);
+  const [erreur, setErreur] = useState(false);
 
   useEffect(() => {
     api.get('/api/artisans', {
       params: { top: true },
     })
       .then((response) => setArtisansDuMois(response.data))
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        console.error(error);
+        setErreur(true);
+      });
   }, []);
 
   return (
@@ -42,6 +46,11 @@ function Home() {
 
         <section>
           <h2>Les artisans du mois</h2>
+          {erreur && (
+            <p className="text-danger" role="alert">
+              Impossible de charger les artisans du mois pour le moment.
+            </p>
+          )}
           <div className="row g-3">
             {artisansDuMois.map((artisan) => (
               <div className="col-12 col-md-4" key={artisan.id}>
