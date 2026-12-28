@@ -1,27 +1,78 @@
 @use "../../styles/variables" as *;
 
+// Approche mobile first : les styles de base visent le mobile,
+// la media query adapte ensuite la mise en page aux grands écrans.
 .site-header {
   background-color: $color-light;
   border-bottom: 1px solid $color-primary;
 
+  &__inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "logo   search"
+      "nav    nav";
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
   &__logo {
+    grid-area: logo;
     font-weight: bold;
     font-size: 1.25rem;
     color: $color-dark-blue;
     text-decoration: none;
   }
 
-  &__nav ul li a {
-    color: $color-dark;
-    text-decoration: none;
-    font-weight: 500;
+  &__logo-img {
+    height: 60px;
+    width: auto;
+  }
 
-    &:hover {
-      color: $color-primary;
+  &__nav {
+    grid-area: nav;
+
+    ul {
+      gap: 0.5rem 1.25rem;
+      justify-content: center;
+    }
+
+    ul li a {
+      color: $color-dark;
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover,
+      &:focus {
+        color: $color-primary;
+        text-decoration: underline;
+      }
     }
   }
 
   &__search {
+    grid-area: search;
     gap: 0.5rem;
+    min-width: 0; // permet au champ de rétrécir sur petit écran
+
+    input {
+      min-width: 0;
+    }
+  }
+
+  // Desktop : logo | menu | recherche sur une seule ligne
+  @media (min-width: 992px) {
+    &__inner {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "logo nav search";
+    }
+
+    &__logo-img {
+      height: 120px;
+    }
+
+    &__nav ul {
+      gap: 1.5rem;
+    }
   }
 }

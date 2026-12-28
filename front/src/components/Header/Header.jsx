@@ -28,14 +28,15 @@ function Header() {
 
   return (
     <header className="site-header">
-      <div className="container d-flex align-items-center justify-content-between py-3">
+      {/* Mobile : logo et recherche sur la 1re ligne, menu en dessous. Desktop (lg) : tout sur une ligne */}
+      <div className="container site-header__inner py-3">
 
         <Link to="/" className="site-header__logo">
-          <img src={logo} alt="Trouve ton artisan !" height="120" />
+          <img src={logo} alt="Trouve ton artisan !" className="site-header__logo-img" />
         </Link>
 
-        <nav className="site-header__nav">
-          <ul className="d-flex list-unstyled gap-4 mb-0">
+        <nav className="site-header__nav" aria-label="Catégories d'artisans">
+          <ul className="d-flex flex-wrap list-unstyled mb-0">
             {categories.map((categorie) => (
               <li key={categorie.id}>
                 <Link to={`/artisans?categorie=${categorie.id}`}>{categorie.nom}</Link>
